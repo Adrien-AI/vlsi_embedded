@@ -1,13 +1,31 @@
-`timescale 1ns/1ps
-module tb_exp5_combinational_led;
-    reg sw0,sw1;
-    wire led0,led1;
-    exp5_combinational_led dut(.*);
-    initial begin
-        sw0=0; sw1=0; #10;
-        sw0=0; sw1=1; #10;
-        sw0=1; sw1=0; #10;
-        sw0=1; sw1=1; #10;
-        $finish;
-    end
+module tb_blinking_comb;
+
+reg [3:0] sw;
+wire [3:0] led;
+
+blinking_comb uut(
+    .sw(sw),
+    .led(led)
+);
+
+initial
+begin
+    sw = 4'b0000;
+    #10;
+
+    sw = 4'b0001;
+    #10;
+
+    sw = 4'b0011;
+    #10;
+
+    sw = 4'b0111;
+    #10;
+
+    sw = 4'b1111;
+    #10;
+
+    $finish;
+end
+
 endmodule
