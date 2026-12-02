@@ -1,11 +1,10 @@
 // Experiment 5: Combinational switch-controlled LED.
 // This is ON/OFF control, not periodic blinking.
-module exp5_combinational_led(
-    input  wire sw0,
-    input  wire sw1,
-    output wire led0,
-    output wire led1
+module blinking_comb(
+    input [3:0] sw,
+    output [3:0] led
 );
-    assign led0 = sw0;
-    assign led1 = sw1;
+
+assign led = sw;
+
 endmodule
