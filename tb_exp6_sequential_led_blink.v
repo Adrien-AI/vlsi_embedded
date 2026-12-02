@@ -1,13 +1,40 @@
-`timescale 1ns/1ps
-module tb_exp6_sequential_led_blink;
-    reg clk=0, reset=1, enable=0;
-    wire led;
-    always #5 clk=~clk;
-    // Small count for a quick simulation.
-    exp6_sequential_led_blink #(.TOGGLE_PERIOD_COUNT(4)) dut(.*);
-    initial begin
-        #20 reset=0; enable=1;
-        #100 enable=0;
-        #20 $finish;
-    end
+
+module tb_switch_sequential;
+
+reg clk;
+reg [3:0] sw;
+wire [3:0] led;
+
+switch_sequential uut(
+    .clk(clk),
+    .sw(sw),
+    .led(led)
+);
+
+// Clock generation
+initial
+    clk = 0;
+
+always #5 clk = ~clk;
+
+initial
+begin
+    sw = 4'b0000;
+    #20;
+
+    sw = 4'b0001;
+    #20;
+
+    sw = 4'b0011;
+    #20;
+
+    sw = 4'b0111;
+    #20;
+
+    sw = 4'b1111;
+    #20;
+
+    $finish;
+end
+
 endmodule
